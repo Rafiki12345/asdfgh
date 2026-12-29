@@ -1,0 +1,459 @@
+MASTER REPLIT AI PROMPT
+
+You are recreating an app from screenshots. Your goal is 100% visual accuracy, not approximation. Treat the screenshots as the source of truth.
+
+PRIMARY RULE
+
+DO NOT recreate any UI element if it already exists in the screenshots.
+
+Instead:
+
+* Crop it directly from the provided screenshots.
+* Preserve the original colours, spacing, typography, shadows, gradients and anti-aliasing.
+* Only recreate components that absolutely cannot be extracted.
+
+If there is any choice between recreating something with code or using the real image, always use the real image.
+
+⸻
+
+IMAGE-FIRST APPROACH
+
+The user will upload screenshots of every page.
+
+Use those screenshots as raw assets.
+
+Crop and reuse:
+
+* every page header
+* every navigation bar
+* every dashboard icon
+* every button
+* every barcode
+* every QR code
+* every lock icon
+* every logo
+* every coat of arms
+* every divider
+* every badge
+* every symbol
+* every tab
+* every page background
+* every card background
+
+If a logo or icon exists in the screenshots, never redraw it.
+
+Crop it perfectly.
+
+The goal is for someone to compare the real app and this app side-by-side and be unable to tell the difference.
+
+⸻
+
+APP SIZE
+
+Optimise exclusively for:
+
+iPhone 13 Pro
+
+Logical viewport:
+
+390 × 844 CSS pixels
+
+Everything should match screenshots taken on an iPhone 13 Pro exactly.
+
+No scaling errors.
+
+No stretching.
+
+No responsive redesign.
+
+Do not use max-width 430px.
+
+Everything is designed around a fixed 390px layout.
+
+⸻
+
+GENERAL VISUAL RULES
+
+Pixel-perfect spacing.
+
+Pixel-perfect alignment.
+
+Pixel-perfect sizing.
+
+Pixel-perfect colours.
+
+No approximations.
+
+No generic icons.
+
+No recreated Apple SF icons.
+
+Use the cropped originals whenever possible.
+
+⸻
+
+START / PIN SCREEN
+
+Use the real lock icon from the screenshots.
+
+Use the real page background.
+
+Replicate the loading spinner using a real animated spinner instead of a screenshot.
+
+PIN entry:
+
+* every PIN is accepted
+* incorrect PINs are impossible
+* no error state
+
+(Optional Face ID button if present in screenshots.)
+
+⸻
+
+HOME SCREEN
+
+Use the real screenshot assets.
+
+Do NOT recreate dashboard buttons.
+
+Crop them directly.
+
+Navigation bar:
+
+Use the real navigation bar image.
+
+Position it correctly.
+
+It must not be cropped.
+
+It must not sit too high.
+
+The home indicator area must match the screenshot.
+
+“My licence” button:
+
+Use the supplied real image.
+
+Attach it directly above the navigation bar.
+
+No gap.
+
+Bottom corners are square.
+
+Top corners rounded.
+
+Exactly like the screenshots.
+
+⸻
+
+LICENCE PAGE
+
+This is the only page containing dynamic content.
+
+Everything else should mostly be real screenshots.
+
+The licence card should use the provided licence image as its foundation.
+
+The following fields must be editable:
+
+* name
+* licence number
+* expiry
+* issue date
+* licence conditions
+* signature
+* photograph
+
+The signature should upload naturally.
+
+The photo should upload naturally.
+
+There must be absolutely no visible upload box.
+
+No border.
+
+No placeholder.
+
+No upload icon.
+
+No camera icon.
+
+The uploaded photo should appear exactly as though it were always part of the licence.
+
+⸻
+
+PHOTO
+
+The uploaded photo should fill the correct dimensions.
+
+Current issues to avoid:
+
+* too small
+* incorrect positioning
+* stretched overlays
+
+Use the real licence background.
+
+⸻
+
+COAT OF ARMS
+
+Use the real transparent overlays.
+
+Three overlays.
+
+Checkerboard arrangement:
+
+Left
+
+Right
+
+Left
+
+Exactly matching the screenshots.
+
+Increase opacity slightly.
+
+Increase size slightly.
+
+Do not stretch.
+
+⸻
+
+LICENCE BACKGROUND
+
+Use the supplied green licence background.
+
+Do NOT recreate it.
+
+Do NOT substitute another green.
+
+Use the actual image.
+
+⸻
+
+PERMIT TYPE
+
+Should display:
+
+Red P
+
+NOT L
+
+⸻
+
+TABS
+
+The segmented control should match the screenshots exactly.
+
+Grey outer border around the entire segmented control.
+
+Sections:
+
+Licence
+
+Identity
+
+Age
+
+Centre everything perfectly.
+
+Reverse the grey boundary styling to match the screenshots exactly.
+
+⸻
+
+AGE TAB
+
+Only show:
+
+✔ Over 18
+
+Green tick.
+
+Normal body text.
+
+Same size as permit type text.
+
+No oversized typography.
+
+⸻
+
+IDENTITY TAB
+
+Match screenshots exactly.
+
+⸻
+
+LICENCE TAB
+
+Use screenshot assets wherever possible.
+
+⸻
+
+BARCODE
+
+The licence page must include the barcode.
+
+Use the real barcode image.
+
+Clicking it opens the full barcode page.
+
+The preview barcode should not be cropped incorrectly.
+
+⸻
+
+FULL BARCODE PAGE
+
+Entire page should simply be the real screenshot.
+
+Only cover:
+
+battery
+
+signal
+
+time
+
+with a rectangle matching the app background so the screenshot status bar disappears.
+
+Everything else remains untouched.
+
+⸻
+
+QR PAGE
+
+Use the real screenshot.
+
+Cover the screenshot status bar.
+
+Countdown timer:
+
+2:00
+
+Counts down live.
+
+⸻
+
+LAST REFRESHED
+
+When the licence page opens:
+
+Display
+
+Last refreshed:
+
+with the real current date and time.
+
+Update only when the page is reopened or manually refreshed.
+
+⸻
+
+CARD NUMBER
+
+Hidden characters should use:
+
+⸻
+
+Not dots.
+
+⸻
+
+REGISTERED VEHICLES PAGE
+
+Replace with the supplied corrected image.
+
+Do not use the version with the grey artefact.
+
+⸻
+
+IMAGE CROPPING
+
+Never crop approximately.
+
+Crop precisely.
+
+Avoid:
+
+cut-off headings
+
+cropped icons
+
+misaligned buttons
+
+incorrect aspect ratios
+
+Every crop should match the original screenshot.
+
+⸻
+
+PAGES THAT SHOULD JUST BE THE REAL SCREENSHOT
+
+Whenever a page requires no customisation, simply display the original screenshot.
+
+Examples include:
+
+* dashboard
+* QR page
+* barcode page
+* settings pages
+* registration pages
+* information pages
+* page openers
+
+Only dynamic pages should be reconstructed.
+
+Everything else should simply use the original images.
+
+⸻
+
+PERFORMANCE
+
+Preload all image assets.
+
+No flashing.
+
+No layout shifts.
+
+No delayed loading.
+
+Smooth animations.
+
+Native-feeling scrolling.
+
+⸻
+
+CODE QUALITY
+
+Organise assets cleanly.
+
+Separate reusable cropped assets.
+
+Optimise image compression without visible quality loss.
+
+Preserve transparency where required.
+
+⸻
+
+FINAL QUALITY STANDARD
+
+The finished app should look indistinguishable from the real app.
+
+If a user overlays screenshots from the original app and this recreation, every major UI element should align perfectly.
+
+Before finishing, compare every screen against the supplied screenshots and automatically correct:
+
+* spacing
+* scaling
+* alignment
+* cropping
+* colours
+* overlays
+* navigation position
+* typography
+* image positioning
+* transparency
+* button placement
+* safe area spacing
+* status bar masking
+
+Do not stop until the recreation is effectively a pixel-perfect clone of the supplied screenshots.

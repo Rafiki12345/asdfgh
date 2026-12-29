@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "myVicRoads"
+version = "1.0.0"
+id = "artifacts/myvicroads"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25440
+
+[services.development]
+run = "pnpm --filter @workspace/myvicroads run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/myvicroads", "run", "build" ]
+publicDir = "artifacts/myvicroads/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25440"
+BASE_PATH = "/"
