@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { loadLicenceData, saveLicenceData, LicenceData } from "@/licenceData";
 import SplashScreen from "@/screens/SplashScreen";
 import PinScreen from "@/screens/PinScreen";
@@ -61,48 +62,105 @@ function App() {
     navigate("home");
   };
 
-  if (screen === "splash") return <SplashScreen onDone={() => navigate("pin")} />;
-  if (screen === "pin") return <PinScreen onUnlock={handleUnlock} />;
-  if (screen === "barcode") return <BarcodeScreen onClose={() => navigate("view-details")} />;
-  if (screen === "qr") return <QRScreen onClose={() => navigate("view-details")} />;
+  if (screen === "splash") return (
+    <>
+      <SplashScreen onDone={() => navigate("pin")} />
+      <Analytics />
+    </>
+  );
+  if (screen === "pin") return (
+    <>
+      <PinScreen onUnlock={handleUnlock} />
+      <Analytics />
+    </>
+  );
+  if (screen === "barcode") return (
+    <>
+      <BarcodeScreen onClose={() => navigate("view-details")} />
+      <Analytics />
+    </>
+  );
+  if (screen === "qr") return (
+    <>
+      <QRScreen onClose={() => navigate("view-details")} />
+      <Analytics />
+    </>
+  );
 
-  if (!licence) return null;
+  if (!licence) return (
+    <>
+      <Analytics />
+    </>
+  );
 
   if (screen === "view-details")
     return (
-      <ViewDetailsScreen
-        licence={licence}
-        onBack={() => navigate("licence")}
-        onBarcode={() => navigate("barcode")}
-        onQR={() => navigate("qr")}
-      />
+      <>
+        <ViewDetailsScreen
+          licence={licence}
+          onBack={() => navigate("licence")}
+          onBarcode={() => navigate("barcode")}
+          onQR={() => navigate("qr")}
+        />
+        <Analytics />
+      </>
     );
   if (screen === "personal-information")
     return (
-      <PersonalInformationScreen
-        licence={licence}
-        updateLicence={updateLicence}
-        nameLocked={false}
-        onBack={() => navigate("profile")}
-        onSaveChanges={() => navigate("home")}
-      />
+      <>
+        <PersonalInformationScreen
+          licence={licence}
+          updateLicence={updateLicence}
+          nameLocked={false}
+          onBack={() => navigate("profile")}
+          onSaveChanges={() => navigate("home")}
+        />
+        <Analytics />
+      </>
     );
 
   const navProps = { activeTab, goToTab };
 
-  if (screen === "home") return <HomeScreen {...navProps} licence={licence} onViewLicence={() => navigate("view-details")} />;
-  if (screen === "vehicles") return <VehiclesScreen {...navProps} />;
-  if (screen === "licence") return <LicenceScreen {...navProps} onViewDetails={() => navigate("view-details")} />;
-  if (screen === "payments") return <PaymentsScreen {...navProps} />;
+  if (screen === "home") return (
+    <>
+      <HomeScreen {...navProps} licence={licence} onViewLicence={() => navigate("view-details")} />
+      <Analytics />
+    </>
+  );
+  if (screen === "vehicles") return (
+    <>
+      <VehiclesScreen {...navProps} />
+      <Analytics />
+    </>
+  );
+  if (screen === "licence") return (
+    <>
+      <LicenceScreen {...navProps} onViewDetails={() => navigate("view-details")} />
+      <Analytics />
+    </>
+  );
+  if (screen === "payments") return (
+    <>
+      <PaymentsScreen {...navProps} />
+      <Analytics />
+    </>
+  );
   if (screen === "profile")
     return (
-      <ProfileScreen
-        {...navProps}
-        onPersonalInfo={() => navigate("personal-information")}
-      />
+      <>
+        <ProfileScreen
+          {...navProps}
+          onPersonalInfo={() => navigate("personal-information")}
+        />
+        <Analytics />
+      </>
     );
 
-  return null;
+  return (
+    <>
+      <Analytics />
+    </>
+  );
 }
 
 export default App;
